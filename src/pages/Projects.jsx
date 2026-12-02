@@ -1,9 +1,146 @@
-import React from 'react'
+import { Link } from "react-router-dom";
+import { FaCode } from "react-icons/fa6";
+import { GoProjectRoadmap } from "react-icons/go";
+
+const projects = [
+  {
+    id: 1,
+    category: "featured",
+    title: "XYZ Name",
+    description:
+      "Short description of your main project and what problem it solves.",
+    fullDescription:
+      "Detailed description and all libraries and languages involved in building this project.",
+    // image: "your-image-url-here",
+    // video: "your-video-url-here",
+    // codeLink: "https://github.com",
+    // viewLink: "https://your-live-site.com",
+  },
+  {
+    id: 2,
+    category: "foundational",
+    title: "XYZ Name",
+    description:
+      "Short description of this practice build and key concepts learned.",
+    fullDescription:
+      "Detailed description and all libraries and languages involved in building this project.",
+    // image: "your-image-url-here",
+    // video: "your-video-url-here",
+    // codeLink: "https://github.com",
+    // viewLink: "https://your-live-site.com",
+  },
+  {
+    id: 3,
+    category: "foundational",
+    title: "XYZ Name",
+    description:
+      "Short description of this practice build and key concepts learned.",
+    fullDescription:
+      "Detailed description and all libraries and languages involved in building this project.",
+    // image: "your-image-url-here",
+    // video: "your-video-url-here",
+    // codeLink: "https://github.com",
+    // viewLink: "https://your-live-site.com",
+  },
+];
+
+const ProjectCard = ({ project }) => {
+  return (
+    <div className="group flex flex-col justify-between bg-[#0f172a] border border-gray-800 hover:border-cyan-400/60 rounded-2xl p-4 sm:p-5 w-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-black/40">
+      <div>
+        {/* Image Container with Placeholder Fallback */}
+        <div className="w-full h-44 sm:h-48 lg:h-52 bg-[#09090b] border border-gray-800 rounded-xl overflow-hidden flex items-center justify-center">
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <span className="text-gray-500 text-sm">Project Preview</span>
+          )}
+        </div>
+
+        {/* Title & Description */}
+        <div className="mt-4">
+          <h2 className="text-purple-400 font-bold text-xl lg:text-2xl tracking-wide">
+            {project.title}
+          </h2>
+          <p className="text-gray-300 text-sm sm:text-base mt-2 leading-relaxed">
+            {project.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Divider & Buttons */}
+      <div>
+        <div className="h-px bg-gray-800 my-4"></div>
+        <div className="flex items-center gap-3">
+          <a
+            href={project.codeLink || "#"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-black font-bold text-sm sm:text-base rounded-xl px-4 py-2.5 transition-all duration-300 hover:scale-[1.02]"
+          >
+            Code <FaCode size={18} />
+          </a>
+          <Link
+            to="/project-details"
+            state={{ project }}
+            className="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-black font-bold text-sm sm:text-base rounded-xl px-4 py-2.5 transition-all duration-300 hover:scale-[1.02]"
+          >
+            View <GoProjectRoadmap size={18} />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ProjectSection = ({ title, projectList }) => (
+  <div className="mb-14 lg:mb-16">
+    <div className="flex items-center gap-4 mb-8">
+      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-cyan-400 tracking-wide">
+        {title}
+      </h2>
+      <div className="flex-1 h-px bg-gray-800"></div>
+    </div>
+    {/* 1 col on mobile, 2 cols on tablet/small laptop, 3 cols on desktop/big monitors */}
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      {projectList.map((project) => (
+        <ProjectCard key={project.id} project={project} />
+      ))}
+    </div>
+  </div>
+);
 
 const Projects = () => {
-  return (
-    <div>Projects</div>
-  )
-}
+  const featured = projects.filter((item) => item.category === "featured");
+  const foundational = projects.filter(
+    (item) => item.category === "foundational",
+  );
 
-export default Projects
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 lg:py-16">
+      {/* Main Centered Header */}
+      <div className="text-center mb-12 lg:mb-16">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-purple-400 tracking-wider">
+          PROJECTS
+        </h1>
+        <p className="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base lg:text-lg">
+          A showcase of my full end-to-end builds alongside foundational
+          applications exploring core web concepts.
+        </p>
+      </div>
+
+      {/* Category Sections */}
+      <ProjectSection title="FEATURED PROJECT" projectList={featured} />
+      <ProjectSection
+        title="FOUNDATIONAL PRACTICE"
+        projectList={foundational}
+      />
+    </section>
+  );
+};
+
+export default Projects;

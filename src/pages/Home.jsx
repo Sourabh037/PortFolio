@@ -1,52 +1,83 @@
-import { FaGithub } from "react-icons/fa";
-import { IoMailOpenOutline } from "react-icons/io5";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+import { HiDownload } from "react-icons/hi";
 
 const Home = () => {
+  const socialLinks = [
+    {
+      name: "LinkedIn",
+      Icon: FaLinkedinIn,
+      href: "#", // Add your LinkedIn URL later
+    },
+    {
+      name: "GitHub",
+      Icon: FaGithub,
+      href: "#", // Add your GitHub URL later
+    },
+    {
+      name: "Twitter / X",
+      Icon: FaXTwitter,
+      href: "#", // Add your X/Twitter URL later
+    },
+  ];
+
   return (
-    <div className="mx-15 flex items-center justify-between">
-      {/* Left Column */}
-      <div>
-        <h3 className="text-white font-bold text-2xl py-2">Hello, It's Me</h3>
-        <h1 className="text-white font-bold text-4xl">Sourabh</h1>
-        <div className="flex py-2">
-          <h3 className="text-white font-bold text-2xl pr-2 ">And I'm a</h3>
-          <h1 className="text-cyan-400 font-bold text-2xl">
+    <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 min-h-[calc(100vh-80px)] py-12 flex flex-col-reverse md:flex-row items-center justify-between gap-12 lg:gap-20">
+      {/* Left Column: Intro, Socials & CV Button */}
+      <div className="flex-1 text-center md:text-left">
+        <h3 className="text-gray-300 font-semibold text-xl sm:text-2xl lg:text-3xl">
+          Hello, It's Me
+        </h3>
+        <h1 className="text-white font-bold text-4xl sm:text-5xl lg:text-6xl mt-2 tracking-wide">
+          Sourabh
+        </h1>
+        <div className="flex flex-wrap justify-center md:justify-start items-center gap-2 mt-3">
+          <h3 className="text-white font-bold text-xl sm:text-2xl lg:text-3xl">
+            And I'm a
+          </h3>
+          <span className="text-cyan-400 font-bold text-xl sm:text-2xl lg:text-3xl">
             Frontend Developer
-          </h1>
+          </span>
         </div>
-        <p className="text-white py-8 max-w-120 pb-15">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum
-          quibusdam voluptatum quidem esse iure corrupti quis quasi repudiandae
-          alias officia deserunt repellendus ut molestias nulla blanditiis, quos
-          nostrum, rerum culpa.
+
+        <p className="text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed mt-6 max-w-xl mx-auto md:mx-0">
+          Passionate about building clean, responsive, and interactive web
+          applications using React and Tailwind CSS. Continuously exploring
+          backend systems and creative game scripting to turn ideas into
+          functional digital experiences.
         </p>
-        <div className="flex gap-6">
-          <button>
-            <h2 className="text-cyan-400 font-bold text-xl border-2 border-cyan-400 py-1 px-2 rounded-full">
-              in
-            </h2>
-          </button>
-          <button>
-            <h2 className="text-cyan-400 font-bold text-xl border-2 border-cyan-400 py-2 px-2 rounded-full">
-              <FaGithub size={25} />
-            </h2>
-          </button>
-          <button>
-            <h2 className="text-cyan-400 font-bold text-xl border-2 border-cyan-400 py-2 px-2 rounded-full">
-              <IoMailOpenOutline size={25} />
-            </h2>
-          </button>
-          
+
+        {/* Social Media Circle Icons */}
+        <div className="flex justify-center md:justify-start items-center gap-5 lg:gap-6 mt-8">
+          {socialLinks.map(({ name, Icon, href }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+              className="w-11 h-11 lg:w-12 lg:h-12 flex items-center justify-center rounded-full border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black hover:scale-110 hover:shadow-md hover:shadow-cyan-400/40 transition-all duration-300"
+            >
+              <Icon size={22} />
+            </a>
+          ))}
         </div>
-        <button className="mt-10 shadow-md shadow-cyan-300 rounded-full">
-          <h1 className="text-black bg-cyan-400 font-bold box-border border-2 rounded-full py-2 px-8">
-            Download CV
-          </h1>
-        </button>
+
+        {/* Download CV Button */}
+        <div className="mt-8 lg:mt-10">
+          <a
+            href="/resume.pdf"
+            download
+            className="inline-flex items-center gap-2 bg-cyan-400 hover:bg-cyan-300 text-black font-bold text-base lg:text-lg rounded-full px-8 lg:px-10 py-3 lg:py-3.5 shadow-lg shadow-cyan-400/30 hover:scale-105 transition-all duration-300"
+          >
+            Download CV <HiDownload size={22} />
+          </a>
+        </div>
       </div>
-      {/* Right Column: Rounded Hexagon + Pop-Out Image */}
-      <div className="relative flex justify-center items-end w-80 h-96">
-        {/* Glowing Rounded Cyan Hexagon Background (Bottom Two Sides Shadow Only) */}
+
+      {/* Right Column: Glowing Rounded Hexagon + Pop-Out Image */}
+      <div className="relative flex justify-center items-end w-80 h-96 shrink-0 lg:scale-115 xl:scale-125 lg:mr-8 transition-transform duration-300">
+        {/* Glowing Rounded Cyan Hexagon Background */}
         <svg
           viewBox="0 0 320 352"
           className="w-80 h-88 text-cyan-400 drop-shadow-[0_18px_22px_#22d3ee]"
@@ -66,13 +97,12 @@ const Home = () => {
           alt="Sourabh"
           className="absolute bottom-0 w-76 h-104 object-cover object-top pointer-events-none"
           style={{
-            /* Matches the rounded bottom tip of the hexagon while keeping the top open */
             clipPath:
               "path('M 0,0 L 304,0 L 304,322 Q 296,336 280,345 L 174,404 Q 160,412 146,404 L 40,345 Q 24,336 16,322 L 0,322 Z')",
           }}
         />
       </div>
-    </div>
+    </section>
   );
 };
 
