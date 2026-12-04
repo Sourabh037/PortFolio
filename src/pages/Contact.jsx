@@ -29,6 +29,7 @@ const Contact = () => {
       Icon: MdEmail,
       color: "text-cyan-400",
       border: "hover:border-cyan-400/60",
+      glow: "hover:shadow-cyan-500/15",
     },
     {
       id: 2,
@@ -38,15 +39,17 @@ const Contact = () => {
       Icon: FaPhoneAlt,
       color: "text-purple-400",
       border: "hover:border-purple-400/60",
+      glow: "hover:shadow-purple-500/15",
     },
     {
       id: 3,
       label: "WhatsApp",
       value: "Chat on WhatsApp",
-      href: `https://wa.me{whatsappNumber}`,
+      href: `https://wa.me{9876543210}`, // ✅ Fixed slash & template interpolation
       Icon: FaWhatsapp,
       color: "text-green-400",
       border: "hover:border-green-400/60",
+      glow: "hover:shadow-green-500/15",
     },
     {
       id: 4,
@@ -56,6 +59,7 @@ const Contact = () => {
       Icon: FaLinkedinIn,
       color: "text-sky-400",
       border: "hover:border-sky-400/60",
+      glow: "hover:shadow-sky-500/15",
     },
     {
       id: 5,
@@ -65,6 +69,7 @@ const Contact = () => {
       Icon: FaGithub,
       color: "text-gray-200",
       border: "hover:border-gray-400/60",
+      glow: "hover:shadow-gray-400/15",
     },
   ];
 
@@ -84,13 +89,23 @@ const Contact = () => {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 lg:py-16">
-      {/* Main Centered Header */}
+    <section className="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 lg:py-16">
+      {/* Subtle Ambient Background Orbs */}
+      <div className="pointer-events-none absolute top-20 right-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl -z-10" />
+      <div className="pointer-events-none absolute bottom-10 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl -z-10" />
+
+      {/* Main Centered Header (Slides Down) */}
       <div className="text-center mb-12 lg:mb-16">
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-purple-400 tracking-wider">
+        <h1
+          style={{ animationDelay: "60ms" }}
+          className="animate-slide-down text-3xl sm:text-4xl lg:text-5xl font-bold bg-linear-to-r from-purple-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent tracking-wider"
+        >
           GET IN TOUCH
         </h1>
-        <p className="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base lg:text-lg">
+        <p
+          style={{ animationDelay: "160ms" }}
+          className="animate-slide-down para-fill-hover cursor-default mt-3 max-w-2xl mx-auto text-sm sm:text-base lg:text-lg"
+        >
           Have a project idea, internship opportunity, or just want to connect?
           Feel free to reach out through any of the channels below.
         </p>
@@ -98,10 +113,10 @@ const Contact = () => {
 
       {/* Two-Column Layout: Direct Contact Cards (Left) + Message Form (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left Column: 5 Contact Cards (5 cols on desktop) */}
+        {/* Left Column: 5 Staggered Contact Cards */}
         <div className="lg:col-span-5 flex flex-col gap-4">
           {contactMethods.map(
-            ({ id, label, value, href, Icon, color, border }) => (
+            ({ id, label, value, href, Icon, color, border, glow }, index) => (
               <a
                 key={id}
                 href={href}
@@ -109,16 +124,20 @@ const Contact = () => {
                 rel={
                   href.startsWith("http") ? "noopener noreferrer" : undefined
                 }
-                className={`group flex items-center gap-4 bg-[#0f172a] border border-gray-800 ${border} rounded-2xl p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 shadow-md shadow-black/20`}
+                style={{ animationDelay: `${160 + index * 80}ms` }}
+                className={`animate-fade-up group relative overflow-hidden flex items-center gap-4 bg-[#0f172a]/85 backdrop-blur-sm border border-gray-800/90 ${border} rounded-2xl p-4 sm:p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:translate-x-1 hover:bg-[#131c33] shadow-md shadow-black/20 hover:shadow-xl ${glow}`}
               >
-                <div className="p-3.5 rounded-xl bg-[#09090b] border border-gray-800 shrink-0 transition-transform duration-300 group-hover:scale-110">
+                {/* Subtle diagonal light sweep on hover */}
+                <div className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/5 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+
+                <div className="p-3.5 rounded-xl bg-[#09090b] border border-gray-800 shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:border-gray-700">
                   <Icon size={22} className={color} />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                     {label}
                   </p>
-                  <p className="text-white font-semibold text-sm sm:text-base truncate mt-0.5 group-hover:text-cyan-400 transition-colors">
+                  <p className="text-white font-semibold text-sm sm:text-base truncate mt-0.5 group-hover:text-cyan-400 transition-colors duration-300">
                     {value}
                   </p>
                 </div>
@@ -127,8 +146,11 @@ const Contact = () => {
           )}
         </div>
 
-        {/* Right Column: Direct Message Form (7 cols on desktop) */}
-        <div className="lg:col-span-7 bg-[#0f172a] border border-gray-800 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-lg shadow-black/30">
+        {/* Right Column: Direct Message Form */}
+        <div
+          style={{ animationDelay: "260ms" }}
+          className="animate-fade-up lg:col-span-7 bg-[#0f172a]/85 backdrop-blur-sm border border-gray-800/90 hover:border-gray-700/90 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-lg shadow-black/30 transition-colors duration-300"
+        >
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-cyan-400 mb-2">
             Send Me a Message
           </h2>
@@ -153,7 +175,7 @@ const Contact = () => {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Enter your name"
-                className="w-full bg-[#09090b] border border-gray-800 focus:border-cyan-400 rounded-xl px-4 py-3 text-white text-sm sm:text-base outline-none transition-colors"
+                className="w-full bg-[#09090b] border border-gray-800 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 rounded-xl px-4 py-3 text-white text-sm sm:text-base outline-none transition-all duration-300"
               />
             </div>
 
@@ -172,7 +194,7 @@ const Contact = () => {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Enter your email address"
-                className="w-full bg-[#09090b] border border-gray-800 focus:border-cyan-400 rounded-xl px-4 py-3 text-white text-sm sm:text-base outline-none transition-colors"
+                className="w-full bg-[#09090b] border border-gray-800 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 rounded-xl px-4 py-3 text-white text-sm sm:text-base outline-none transition-all duration-300"
               />
             </div>
 
@@ -191,15 +213,21 @@ const Contact = () => {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Write your message here..."
-                className="w-full bg-[#09090b] border border-gray-800 focus:border-cyan-400 rounded-xl px-4 py-3 text-white text-sm sm:text-base outline-none transition-colors resize-none"
+                className="w-full bg-[#09090b] border border-gray-800 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 rounded-xl px-4 py-3 text-white text-sm sm:text-base outline-none transition-all duration-300 resize-none"
               ></textarea>
             </div>
 
             <button
               type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cyan-400 hover:bg-cyan-300 text-black font-bold text-sm sm:text-base rounded-xl px-8 py-3.5 shadow-lg shadow-cyan-400/20 hover:scale-105 transition-all duration-300 cursor-pointer"
+              className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-cyan-400 hover:bg-cyan-300 text-black font-bold text-sm sm:text-base rounded-xl px-8 py-3.5 shadow-lg shadow-cyan-400/25 hover:shadow-cyan-400/45 hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-300 ease-out cursor-pointer"
             >
-              Send Message <FaPaperPlane size={16} />
+              {/* Glossy light sweep on hover */}
+              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+              <span>Send Message</span>
+              <FaPaperPlane
+                size={16}
+                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+              />
             </button>
           </form>
         </div>

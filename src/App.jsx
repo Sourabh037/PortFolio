@@ -24,6 +24,9 @@ const App = () => {
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </main>
+        <footer className="border-t border-gray-800/80 py-6 text-center text-gray-400 text-sm">
+          © {new Date().getFullYear()} Sourabh. Built with React & Tailwind CSS.
+        </footer>
       </div>
     </BrowserRouter>
   );
