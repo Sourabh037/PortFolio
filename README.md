@@ -1,16 +1,119 @@
-# React + Vite
+Personal Frontend Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and responsive personal portfolio website built with React, Vite, Tailwind CSS, and React Router. It showcases my introduction, personal journey, technical skills, projects, career goals, and contact information.
 
-Currently, two official plugins are available:
+Features
+1. Home
+Display my name and a short introduction.
+Introduce myself as a Frontend Developer.
+LinkedIn profile button.
+GitHub profile button.
+Email button.
+Download CV button.
+2. About Me
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A personal introduction based on four questions:
 
-## React Compiler
+Who Am I? – Introduction about myself and my background.
+What Do I Do? – My interests, work, and activities as a Frontend Developer.
+What Is My Goal? – My future career goals and ambitions.
+Why Did I Choose This Goal? – My motivation and passion for frontend development.
+3. Skills
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Skills are organized into three sections:
 
-## Expanding the ESLint configuration
+Currently Building: Technologies and skills I actively use to develop projects.
+Currently Learning: Technologies and concepts I am currently learning.
+Exploring: New tools, technologies, and concepts I want to explore.
+4. Projects
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Projects are divided into two sections:
+
+Featured Projects
+Showcase major projects.
+Include projects with multiple features and functionality.
+Display project descriptions.
+Provide project previews and GitHub links.
+Foundational Projects
+Showcase smaller projects and practice tasks.
+Include beginner-level projects.
+Demonstrate fundamental frontend development concepts.
+Display project descriptions and links.
+5. Contact
+
+Multiple ways to connect with me:
+
+WhatsApp
+Email
+Phone Number
+LinkedIn
+GitHub
+Navigation
+
+The portfolio includes five main sections:
+
+Home
+About
+Skills
+Projects
+Contact
+Technologies Used
+React.js: Building reusable UI components.
+Vite: Fast development environment and build tool.
+Tailwind CSS: Responsive styling and modern UI design.
+React Router: Navigation between portfolio pages.
+JavaScript: Application functionality.
+React Icons: Icons for social links and interface elements.
+Installation
+Clone the repository:
+bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+Navigate to the project folder:
+bash
+cd YOUR_PROJECT_FOLDER
+
+Install dependencies:
+bash
+npm install
+
+Start the development server:
+bash
+npm run dev
+
+Open the local URL displayed in your terminal.
+Project Structure
+text
+src/
+├── components/
+├── pages/
+│   ├── Home.jsx
+│   ├── About.jsx
+│   ├── Skills.jsx
+│   ├── Projects.jsx
+│   └── Contact.jsx
+├── App.jsx
+├── main.jsx
+└── index.css
+
+public/
+├── cv.pdf
+└── images/
+
+package.json
+index.html
+README.md
+
+Project Goals
+Build a professional online presence.
+Showcase my frontend development skills.
+Present my featured and foundational projects.
+Share my learning journey and career goals.
+Make it easy for recruiters and developers to connect with me.
+Project Status
+
+Personal Frontend Developer Portfolio.
+
+Author
+
+Created as my personal portfolio to showcase my skills, projects, and journey as a Frontend Developer.
