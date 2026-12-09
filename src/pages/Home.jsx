@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaEnvelope } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { HiDownload } from "react-icons/hi";
 
@@ -7,17 +7,17 @@ const Home = () => {
     {
       name: "LinkedIn",
       Icon: FaLinkedinIn,
-      href: "https://www.linkedin.com/in/sourabh-bhandari-b71b78299", 
+      href: "", 
     },
     {
       name: "GitHub",
       Icon: FaGithub,
-      href: "https://github.com/Sourabh037", 
+      href: "", 
     },
     {
       name: "Email",
-      Icon: MdEmail ,
-      href: "bhandarisourabh2003@gmail.com",
+      Icon: FaEnvelope ,
+      href: "sourabh@gmail.com",
     },
   ];
 
