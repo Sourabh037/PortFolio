@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 * {
   box-sizing: border-box;
 }
@@ -13,4 +12,31 @@ body {
   background-color: #09090b;
   color: white;
   font-family: Arial, sans-serif;
+}
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Home Image  */
+
+@keyframes glowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 16px 22px rgba(34, 211, 238, 0.55));
+  }
+  50% {
+    filter: drop-shadow(0 22px 34px rgba(34, 211, 238, 0.9));
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 4.5s ease-in-out infinite;
 }
