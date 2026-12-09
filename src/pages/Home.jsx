@@ -6,17 +6,17 @@ const Home = () => {
     {
       name: "LinkedIn",
       Icon: FaLinkedinIn,
-      href: "", 
+      href: "https://www.linkedin.com/in/sourabh-bhandari-b71b78299", 
     },
     {
       name: "GitHub",
       Icon: FaGithub,
-      href: "", 
+      href: "https://github.com/Sourabh037", 
     },
     {
       name: "Email",
       Icon: FaEnvelope ,
-      href: "sourabh@gmail.com",
+      href: "bhandarisourabh2003@gmail.com",
     },
   ];
 
