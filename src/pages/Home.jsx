@@ -1,5 +1,4 @@
 import { FaGithub, FaLinkedinIn, FaEnvelope } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
 import { HiDownload } from "react-icons/hi";
 
 const Home = () => {
