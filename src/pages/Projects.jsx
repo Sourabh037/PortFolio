@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
-import { FaCode } from "react-icons/fa6";
 import { GoProjectRoadmap } from "react-icons/go";
 
 const projects = [
   {
     id: 1,
-    category: "featured",
+    category: "company",
     title: "XYZ Name",
     description:
       "Short description of your main project and what problem it solves.",
@@ -13,7 +12,6 @@ const projects = [
       "Detailed description and all libraries and languages involved in building this project.",
     // image: "your-image-url-here",
     // video: "your-video-url-here",
-    // codeLink: "https://github.com",
     // viewLink: "https://your-live-site.com",
   },
   {
@@ -26,7 +24,6 @@ const projects = [
       "Detailed description and all libraries and languages involved in building this project.",
     // image: "your-image-url-here",
     // video: "your-video-url-here",
-    // codeLink: "https://github.com",
     // viewLink: "https://your-live-site.com",
   },
   {
@@ -39,7 +36,6 @@ const projects = [
       "Detailed description and all libraries and languages involved in building this project.",
     // image: "your-image-url-here",
     // video: "your-video-url-here",
-    // codeLink: "https://github.com",
     // viewLink: "https://your-live-site.com",
   },
 ];
@@ -84,20 +80,6 @@ const ProjectCard = ({ project, index }) => {
       <div>
         <div className="h-px bg-linear-to-r from-cyan-500/30 via-gray-800 to-transparent my-4" />
         <div className="flex items-center gap-3">
-          <a
-            href={project.codeLink || "#"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/btn relative overflow-hidden flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-black font-bold text-sm sm:text-base rounded-xl px-4 py-2.5 shadow-md shadow-green-500/20 hover:shadow-green-400/40 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 ease-out"
-          >
-            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-out group-hover/btn:translate-x-full" />
-            <span>Code</span>
-            <FaCode
-              size={18}
-              className="transition-transform duration-300 group-hover/btn:rotate-12"
-            />
-          </a>
-
           <Link
             to="/project-details"
             state={{ project }}
@@ -133,7 +115,7 @@ const ProjectSection = ({ title, projectList }) => (
 );
 
 const Projects = () => {
-  const featured = projects.filter((item) => item.category === "featured");
+  const company = projects.filter((item) => item.category === "company");
   const foundational = projects.filter(
     (item) => item.category === "foundational",
   );
@@ -162,7 +144,7 @@ const Projects = () => {
       </div>
 
       {/* Category Sections */}
-      <ProjectSection title="FEATURED PROJECT" projectList={featured} />
+      <ProjectSection title="COMPANY PROJECTS" projectList={company} />
       <ProjectSection
         title="FOUNDATIONAL PRACTICE"
         projectList={foundational}

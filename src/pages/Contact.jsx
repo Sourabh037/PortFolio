@@ -16,9 +16,9 @@ const Contact = () => {
   });
 
   // Update your real contact details below
-  const myEmail = "your.email@gmail.com";
-  const myPhone = "+91 98765 43210";
-  const whatsappNumber = "919876543210"; // Country code + number without '+' or spaces
+  const myEmail = "bhandarisourabh2003@gmail.com";
+  const myPhone = "+91 7836980550";
+  const whatsappNumber = "917836980550";
 
   const contactMethods = [
     {
@@ -45,7 +45,7 @@ const Contact = () => {
       id: 3,
       label: "WhatsApp",
       value: "Chat on WhatsApp",
-      href: `https://wa.me{9876543210}`, // ✅ Fixed slash & template interpolation
+      href: `https://wa.me{7836980550}`,
       Icon: FaWhatsapp,
       color: "text-green-400",
       border: "hover:border-green-400/60",
@@ -55,7 +55,7 @@ const Contact = () => {
       id: 4,
       label: "LinkedIn",
       value: "Connect on LinkedIn",
-      href: "https://linkedin.com", // Replace with your LinkedIn URL
+      href: "https://www.linkedin.com/in/sourabh-bhandari-b71b78299",
       Icon: FaLinkedinIn,
       color: "text-sky-400",
       border: "hover:border-sky-400/60",
@@ -65,7 +65,7 @@ const Contact = () => {
       id: 5,
       label: "GitHub",
       value: "Explore My Repositories",
-      href: "https://github.com", // Replace with your GitHub URL
+      href: "https://github.com/Sourabh037",
       Icon: FaGithub,
       color: "text-gray-200",
       border: "hover:border-gray-400/60",

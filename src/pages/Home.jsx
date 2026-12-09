@@ -1,5 +1,5 @@
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { MdEmail } from "react-icons/md";
 import { HiDownload } from "react-icons/hi";
 
 const Home = () => {
@@ -7,17 +7,17 @@ const Home = () => {
     {
       name: "LinkedIn",
       Icon: FaLinkedinIn,
-      href: "#", // Add your LinkedIn URL later
+      href: "https://www.linkedin.com/in/sourabh-bhandari-b71b78299", 
     },
     {
       name: "GitHub",
       Icon: FaGithub,
-      href: "#", // Add your GitHub URL later
+      href: "https://github.com/Sourabh037", 
     },
     {
-      name: "Twitter / X",
-      Icon: FaXTwitter,
-      href: "#", // Add your X/Twitter URL later
+      name: "Email",
+      Icon: MdEmail ,
+      href: "bhandarisourabh2003@gmail.com",
     },
   ];
 
