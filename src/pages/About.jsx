@@ -18,7 +18,7 @@ const About = () => {
       border: "hover:border-cyan-400/60",
       glow: "hover:shadow-cyan-500/15",
       answer:
-        "Hi, I'm Sourabh—a student at [Your College Name] and a passionate Frontend Developer. I love turning ideas into clean, responsive websites using React and Tailwind CSS, while actively exploring backend development with Python and SQL.",
+        "Hi, I'm Sourabh—an IGNOU graduate and frontend developer who loves turning ideas into clean, responsive websites using React and Tailwind CSS. I'm also actively expanding into backend development with Python and SQL.",
     },
     {
       id: 2,
@@ -28,7 +28,7 @@ const About = () => {
       border: "hover:border-purple-400/60",
       glow: "hover:shadow-purple-500/15",
       answer:
-        "Right now, I am building [Your Current Project Name] to sharpen my real-world problem-solving skills. Next on my roadmap, I plan to build [Next Project Idea, e.g., a full-stack task or notes app] to connect my React frontends with a real database.",
+        "Currently an intern at NicheVision Technologies Solution, building a company website structure across frontend (React, Tailwind CSS) and backend (Python, SQL). Focused on shipping real-world projects, sharpening problem-solving skills, and connecting React frontends to live databases./ Building full-stack web foundations at NicheVision Technologies Solution with React, Tailwind CSS, Python, and SQL—turning real-world problems into database-backed React apps.",
     },
     {
       id: 3,
@@ -38,7 +38,7 @@ const About = () => {
       border: "hover:border-emerald-400/60",
       glow: "hover:shadow-emerald-500/15",
       answer:
-        "My goal is to become a skilled Full-Stack Software Developer capable of designing, building, and deploying complete, user-friendly applications from scratch.",
+       "My goal is to become a skilled full-stack software and app developer with AI integration, capable of designing, building, and deploying complete, user-friendly web and mobile applications from scratch./ Aiming to grow into a full-stack software and mobile app developer integrating AI features to design, build, and deploy end-to-end, user-friendly applications from scratch.",
     },
     {
       id: 4,
@@ -48,7 +48,7 @@ const About = () => {
       border: "hover:border-yellow-400/60",
       glow: "hover:shadow-yellow-500/15",
       answer:
-        "I chose software development because I enjoy the mix of logic and creativity—writing code and immediately seeing it come alive on screen. Solving everyday problems through clean UI and reliable code keeps me excited to learn every day.",
+        "I chose this path because I love the immediacy of building—writing code and watching my own web and mobile applications come alive on screen.",
     },
   ];
 
