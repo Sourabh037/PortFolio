@@ -112,7 +112,7 @@ const Home = () => {
         style={{ animationDelay: "250ms" }}
         className="animate-fade-up shrink-0 lg:scale-110 xl:scale-115 lg:mr-6"
       >
-        <div className="animate-float-slow relative flex justify-center items-center w-80 h-[26.25rem] transition-transform duration-500 hover:scale-[1.03]">
+        <div className="animate-float-slow relative flex justify-center items-center w-80 h-105 transition-transform duration-500 hover:scale-[1.03]">
           <img
             src="/Self-Image.png"
             alt="Sourabh"
