@@ -6,16 +6,16 @@ const Home = () => {
     {
       name: "LinkedIn",
       Icon: FaLinkedinIn,
-      href: "https://www.linkedin.com/in/sourabh-bhandari-b71b78299", 
+      href: "https://www.linkedin.com/in/sourabh-bhandari-b71b78299",
     },
     {
       name: "GitHub",
       Icon: FaGithub,
-      href: "https://github.com/Sourabh037", 
+      href: "https://github.com/Sourabh037",
     },
     {
       name: "Email",
-      Icon: FaEnvelope ,
+      Icon: FaEnvelope,
       href: "mailto:bhandarisourabh2003@gmail.com",
     },
   ];
@@ -107,35 +107,16 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Right Column: Floating Glowing Rounded Hexagon + Pop-Out Image */}
+      {/* Right Column: Floating Glowing Rounded Hexagon + Pop-Out Portrait */}
       <div
         style={{ animationDelay: "250ms" }}
-        className="animate-fade-up shrink-0 lg:scale-115 xl:scale-125 lg:mr-8"
+        className="animate-fade-up shrink-0 lg:scale-110 xl:scale-115 lg:mr-6"
       >
-        <div className="animate-float-slow relative flex justify-center items-end w-80 h-96 transition-transform duration-500 hover:scale-[1.03]">
-          {/* Glowing Rounded Cyan Hexagon Background */}
-          <svg
-            viewBox="0 0 320 352"
-            className="animate-glow-pulse w-80 h-88 text-cyan-400"
-          >
-            <polygon
-              points="160,16 304,96 304,256 160,336 16,256 16,96"
-              fill="currentColor"
-              stroke="currentColor"
-              strokeWidth="28"
-              strokeLinejoin="round"
-            />
-          </svg>
-
-          {/* Portrait Image Popping Out Above (Untouched ClipPath) */}
+        <div className="animate-float-slow relative flex justify-center items-center w-80 h-[26.25rem] transition-transform duration-500 hover:scale-[1.03]">
           <img
             src="/Self-Image.png"
             alt="Sourabh"
-            className="absolute bottom-0 w-76 h-104 object-cover object-top pointer-events-none"
-            style={{
-              clipPath:
-                "path('M 0,0 L 304,0 L 304,322 Q 296,336 280,345 L 174,404 Q 160,412 146,404 L 40,345 Q 24,336 16,322 L 0,322 Z')",
-            }}
+            className="w-full h-full object-contain pointer-events-none select-none"
           />
         </div>
       </div>
