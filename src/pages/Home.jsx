@@ -129,7 +129,7 @@ const Home = () => {
 
           {/* Portrait Image Popping Out Above (Untouched ClipPath) */}
           <img
-            src="/your-photo.png"
+            src="/Self-Image.png"
             alt="Sourabh"
             className="absolute bottom-0 w-76 h-104 object-cover object-top pointer-events-none"
             style={{
