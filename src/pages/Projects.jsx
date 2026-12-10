@@ -5,7 +5,7 @@ const projects = [
   {
     id: 1,
     category: "company",
-    title: "XYZ Name",
+    title: "License Management System",
     description:
       "A React-based License Management System for managing clients, license validation, generation, active licenses, and expiry tracking. Built with React.js, JavaScript, Tailwind CSS 4, HTML, and CSS. Currently frontend-based, with backend and database integration planned.",
     fullDescription:
