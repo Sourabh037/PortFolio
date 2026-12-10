@@ -16,7 +16,7 @@ const Home = () => {
     {
       name: "Email",
       Icon: FaEnvelope ,
-      href: "bhandarisourabh2003@gmail.com",
+      href: "mailto:bhandarisourabh2003@gmail.com",
     },
   ];
 
