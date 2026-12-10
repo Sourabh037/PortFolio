@@ -92,7 +92,7 @@ const Home = () => {
           className="animate-fade-up mt-8 lg:mt-10"
         >
           <a
-            href="/resume.pdf"
+            href="/Frontend CV.pdf"
             download
             className="group relative overflow-hidden inline-flex items-center gap-2.5 bg-cyan-400 hover:bg-cyan-300 text-black font-bold text-base lg:text-lg rounded-full px-8 lg:px-10 py-3 lg:py-3.5 shadow-lg shadow-cyan-400/30 hover:shadow-cyan-400/50 hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-300 ease-out"
           >
