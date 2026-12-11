@@ -7,7 +7,7 @@ const projects = [
     category: "company",
     title: "License Management System",
     description:
-      "A React-based License Management System for managing clients, license validation, generation, active licenses, and expiry tracking. Built with React.js, JavaScript, Tailwind CSS 4, HTML, and CSS. Currently frontend-based, with backend and database integration planned.",
+      "A React-based License Management System for managing client registration, license validation, generation, and lifecycle tracking. Features an interactive dashboard with client records, active licenses, expiry monitoring, and workflow management. Built using React.js, JavaScript, Tailwind CSS 4, and HTML5.",
     fullDescription:
       "Detailed description and all libraries and languages involved in building this project.",
     image: "License-management-system.png",
