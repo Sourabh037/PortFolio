@@ -58,10 +58,7 @@ const Home = () => {
           style={{ animationDelay: "380ms" }}
           className="animate-fade-up text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed mt-6 max-w-xl mx-auto md:mx-0"
         >
-          Passionate about building clean, responsive, and interactive web
-          applications using React and Tailwind CSS. Continuously exploring
-          backend systems and creative game scripting to turn ideas into
-          functional digital experiences.
+          I'm a passionate developer with hands-on experience in **React, JavaScript, Tailwind CSS, and responsive web development**. I'm also building my skills in **Python and SQL**, with a focus on backend development. My goal is to become a **Full-Stack Developer**, creating complete, user-friendly applications by combining modern frontend technologies with reliable backend systems.
         </p>
 
         {/* Social Media Circle Icons */}
